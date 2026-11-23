@@ -1,0 +1,46 @@
+name: Verified on My Tenant
+description: Report that one or more requests worked (or didn't) against a real MaaS360 tenant.
+title: "[Verified] <request name>"
+labels: ["verified"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing! Reports like this are the most useful contribution to the project.
+        **Never paste tokens, passwords, access keys, billing IDs, device IDs or user data.**
+  - type: input
+    id: requests
+    attributes:
+      label: Request(s) tested
+      description: Folder and request name, as shown in Postman.
+      placeholder: "02 · Device → Basic Search (v2)"
+    validations:
+      required: true
+  - type: dropdown
+    id: instance
+    attributes:
+      label: MaaS360 instance
+      options: [M1, M2, M3, M4, M6, Not sure]
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Worked as generated
+        - Worked after a change (describe below)
+        - Did not work (describe below)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Collection version
+      description: The version in the collection's name.
+      placeholder: "v10.91 (28 October 2026)"
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you changed, or the HTTP status and errorCode you got. Redact all identifiers.

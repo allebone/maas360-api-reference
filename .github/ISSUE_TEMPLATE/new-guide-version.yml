@@ -1,0 +1,22 @@
+name: New IBM Guide Version
+description: IBM published a new revision of the MaaS360 API Reference Guide for Web Services.
+title: "[Guide] v<version> updated <date>"
+labels: ["guide-update"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please **don't attach the PDF**. It's IBM's copyrighted document. Just tell us which version is out.
+  - type: input
+    id: version
+    attributes:
+      label: Guide version and "Updated" date
+      description: From the guide's cover page.
+      placeholder: "v10.92, updated 15 March 2027"
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: Notable changes (optional)
+      description: New or changed endpoints you noticed in the guide's "What's New" section, described in your own words.

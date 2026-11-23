@@ -1,0 +1,40 @@
+name: Request Problem
+description: A request in the collection is wrong, broken or confusing.
+title: "[Problem] <request name>"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste tokens, passwords, access keys, billing IDs, device IDs or user data.**
+        Responses often contain usernames and device names, so redact them before pasting.
+  - type: input
+    id: request
+    attributes:
+      label: Request
+      placeholder: "05 · Device Actions (V2) → Lock"
+    validations:
+      required: true
+  - type: dropdown
+    id: instance
+    attributes:
+      label: MaaS360 instance
+      options: [M1, M2, M3, M4, M6, Not sure]
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: HTTP status, MaaS360 errorCode, and any Postman Console messages (redacted).
+    validations:
+      required: true
+  - type: input
+    id: guide-page
+    attributes:
+      label: IBM guide page (optional)
+      description: The page the request's Docs tab cites, if the guide says something different.

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security issue
+    url: https://github.com/allebone/maas360-api-reference/security/advisories/new
+    about: Report security problems privately. Please don't open a public issue.
+  - name: MaaS360 product or account questions
+    url: https://community.ibm.com/
+    about: Questions about MaaS360 itself, licensing or provisioning API access belong with IBM.
