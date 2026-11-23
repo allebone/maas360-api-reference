@@ -1,0 +1,26 @@
+# Build workspace (venv, extracted guide text, parsed endpoints)
+.build/
+
+# IBM's reference guide is copyrighted. Never commit it.
+*.pdf
+
+# Postman exports can contain real credentials. Ignore them all, except the blank template.
+*.postman_environment.json
+*.postman_globals.json
+!postman/MaaS360-Template.postman_environment.json
+*.local.json
+.env
+.env.*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
