@@ -1,0 +1,35 @@
+name: Validate Collection
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Compile Tools
+        run: python -m py_compile tools/*.py
+
+      - name: Validate Postman Files (Schema, Structure, Content Safety)
+        run: python tools/validate.py postman
+
+      - name: Collection Must Not Contain Guide PDFs
+        run: |
+          if git ls-files | grep -i '\.pdf$'; then
+            echo "::error::PDF files must not be committed (the reference guide is IBM copyrighted)"; exit 1
+          fi
