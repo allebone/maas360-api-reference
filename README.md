@@ -8,7 +8,7 @@
 
 Every endpoint in IBM MaaS360's Web Services API as a Postman collection, with sign-in handled for you.
 
-IBM documents the MaaS360 API in a 400-page PDF. This repo turns that PDF into a Postman collection of **225 requests in 22 folders**. Parameters are already set up, authentication keeps itself current, and every request points back to the page of the official guide that documents it. The collection is regenerated from each new guide revision.
+IBM documents the MaaS360 API in a 423-page PDF. This repo turns that PDF into a Postman collection of **225 requests in 22 folders**. Parameters are already set up, authentication keeps itself current, and every request points back to the page of the official guide that documents it. The collection is regenerated from each new guide revision.
 
 New to Postman or the MaaS360 API? Start with the [Getting Started guide](docs/GETTING-STARTED.md).
 
@@ -90,6 +90,14 @@ The full list of methods, paths and guide pages is in **[postman/ENDPOINTS.md](p
 - **Read-only admins** get `401` on create and edit calls. That's MaaS360 behaviour, not a token problem.
 - **Daily limits** (per account, by default): device-apis, application-apis, user-apis and actions 100k each; auth-apis 250k. Over the limit you get `429`.
 - **Cisco ISE Integration** documents the calls that *ISE* makes to the MDM. It's included for completeness.
+
+## Help Make This Official
+
+This collection is a community workaround. I've also asked IBM to provide this natively in an IBM Idea:
+
+**[M360PLAT-I-794 on IBM Ideas](https://ideas.ibm.com/ideas/M360PLAT-I-794)**
+
+If it would help your team, sign in with your IBMid and vote for it. Votes are how IBM decides what to build next.
 
 ## Contributing
 
