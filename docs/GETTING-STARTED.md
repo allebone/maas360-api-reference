@@ -41,7 +41,11 @@ Use these instance URLs. Note there's **no trailing slash**:
 | M4 | `https://services.m4.maas360.com` |
 | M6 | `https://services.m6.maas360.com` |
 
-> **Tip: create a dedicated API admin.** Make a local admin with a **read-only** role just for the API. Local-admin passwords don't expire, and a read-only role means your first experiments can't change anything. (Read-only admins get `401` on create and edit calls; that's expected.)
+> **Tip: create a dedicated API admin.** Make a local admin with a **read-only** role just for the API, so your first experiments can't change anything. (Read-only admins get `401` on create and edit calls; that's expected.)
+
+> **Keep it from expiring.** Open a ticket with IBM Support and ask them to convert your API admin to a **Script Only** account, so it doesn't expire in the middle of an automation.
+
+> **Doing this at work?** Coordinate with your change management and security coordination processes before you connect the collection to a production tenant.
 
 > **No "Web Services API" menu, or no App ID?** Web-services access has to be enabled for your account. Ask IBM Support to provision it.
 

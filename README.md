@@ -88,6 +88,8 @@ The full list of methods, paths and guide pages is in **[postman/ENDPOINTS.md](p
 - **V2 actions share one endpoint.** Each action type (Lock, Wipe, Buzz, Collect Logs…) is its own request with a body ready to send, and `expiryDate` is set automatically to now + 7 days. IBM's samples use three different URL prefixes, so the collection puts the prefix in one variable, `actionApiBasePath` (default `action-apis`). Switch it to `action-mgmt-apis` if your tenant expects that.
 - **Placeholders.** Request bodies follow IBM's samples. Replace any `<placeholder>` values before sending.
 - **Read-only admins** get `401` on create and edit calls. That's MaaS360 behaviour, not a token problem.
+- **Script Only accounts.** Open a ticket with IBM Support to convert your API admin to a Script Only account so it doesn't expire.
+- **Doing this at work?** Coordinate with your change management and security coordination processes first.
 - **Daily limits** (per account, by default): device-apis, application-apis, user-apis and actions 100k each; auth-apis 250k. Over the limit you get `429`.
 - **Cisco ISE Integration** documents the calls that *ISE* makes to the MDM. It's included for completeness.
 
