@@ -16,6 +16,8 @@ Contributions are welcome, especially **real-world verification**. The collectio
 
 ## Development
 
+Requires Python 3.10 or later (on macOS: `brew install python@3.13`). `build.sh` picks the newest Python it finds and installs its dependencies into a private virtual environment under `.build/`.
+
 ```bash
 ./build.sh "/path/to/MaaS360 Webservices - Reference Guide - <version>.pdf"   # rebuild postman/ and validate
 python3 tools/validate.py postman                                            # what CI runs

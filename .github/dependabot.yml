@@ -7,13 +7,6 @@ updates:
     commit-message:
       prefix: "chore(deps)"
     open-pull-requests-limit: 5
-    ignore:
-      # The local build still runs on Python 3.9. These are the newest releases
-      # that support it; lift these limits once the build moves to Python 3.10+.
-      - dependency-name: pypdf
-        versions: [">=7"]
-      - dependency-name: jsonschema
-        versions: [">=4.26"]
 
   - package-ecosystem: github-actions
     directory: /

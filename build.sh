@@ -9,11 +9,23 @@ PDF="${1:?usage: ./build.sh <reference-guide.pdf>}"
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 WORK="$ROOT/.build"
 mkdir -p "$WORK"
-# Use the newest Python available (3.9 is the minimum).
-PYTHON=python3
-for candidate in python3.14 python3.13 python3.12 python3.11 python3.10; do
-  if command -v "$candidate" >/dev/null 2>&1; then PYTHON="$candidate"; break; fi
+# Use the newest Python available; 3.10 is the minimum.
+PYTHON=""
+for candidate in python3.14 python3.13 python3.12 python3.11 python3.10 python3; do
+  if command -v "$candidate" >/dev/null 2>&1 &&
+     "$candidate" -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null; then
+    PYTHON="$candidate"; break
+  fi
 done
+if [ -z "$PYTHON" ]; then
+  echo "Python 3.10 or later is required (on macOS: brew install python@3.13)." >&2
+  exit 1
+fi
+# Rebuild the virtual environment if it was made with an older Python.
+if [ -x "$WORK/venv/bin/python" ] &&
+   ! "$WORK/venv/bin/python" -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null; then
+  rm -rf "$WORK/venv"
+fi
 if [ ! -x "$WORK/venv/bin/python" ]; then
   "$PYTHON" -m venv "$WORK/venv"
   "$WORK/venv/bin/pip" -q install -r "$ROOT/requirements.txt"
