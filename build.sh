@@ -9,8 +9,13 @@ PDF="${1:?usage: ./build.sh <reference-guide.pdf>}"
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 WORK="$ROOT/.build"
 mkdir -p "$WORK"
+# Use the newest Python available (3.9 is the minimum).
+PYTHON=python3
+for candidate in python3.14 python3.13 python3.12 python3.11 python3.10; do
+  if command -v "$candidate" >/dev/null 2>&1; then PYTHON="$candidate"; break; fi
+done
 if [ ! -x "$WORK/venv/bin/python" ]; then
-  python3 -m venv "$WORK/venv"
+  "$PYTHON" -m venv "$WORK/venv"
   "$WORK/venv/bin/pip" -q install -r "$ROOT/requirements.txt"
 fi
 PY="$WORK/venv/bin/python -I"

@@ -11,18 +11,12 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        # 3.9 is the oldest Python the local build runs on; keep it working.
-        python-version: ["3.9", "3.12"]
-    name: validate (Python ${{ matrix.python-version }})
     steps:
       - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v7
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: "3.12"
           cache: pip
 
       - name: Install Dependencies

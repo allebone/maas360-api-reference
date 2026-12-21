@@ -8,10 +8,12 @@ updates:
       prefix: "chore(deps)"
     open-pull-requests-limit: 5
     ignore:
-      # pypdf majors can change text extraction (CI can't check that without the guide)
-      # and pypdf 7 needs a newer Python than the build uses.
+      # The local build still runs on Python 3.9. These are the newest releases
+      # that support it; lift these limits once the build moves to Python 3.10+.
       - dependency-name: pypdf
-        update-types: ["version-update:semver-major"]
+        versions: [">=7"]
+      - dependency-name: jsonschema
+        versions: [">=4.26"]
 
   - package-ecosystem: github-actions
     directory: /
