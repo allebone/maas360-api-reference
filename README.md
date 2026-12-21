@@ -12,6 +12,8 @@ IBM documents the MaaS360 API in a 423-page PDF. This repo turns that PDF into a
 
 New to Postman or the MaaS360 API? Start with the [Getting Started guide](docs/GETTING-STARTED.md).
 
+The story behind it is on the IBM Community: [Every MaaS360 API Endpoint, Ready To Run In Postman](https://community.ibm.com/community/user/blogs/bryan-allebone/2026/12/20/maas360-postman-collection).
+
 > Unofficial community project, not affiliated with or endorsed by IBM. See [NOTICE](NOTICE.md).
 
 ## Features
