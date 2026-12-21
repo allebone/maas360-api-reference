@@ -93,6 +93,15 @@ The full list of methods, paths and guide pages is in **[postman/ENDPOINTS.md](p
 - **Daily limits** (per account, by default): device-apis, application-apis, user-apis and actions 100k each; auth-apis 250k. Over the limit you get `429`.
 - **Cisco ISE Integration** documents the calls that *ISE* makes to the MDM. It's included for completeness.
 
+## Project Status And Expectations
+
+This is a personal side project, shared in case it saves other MaaS360 admins some time. Please set your expectations accordingly:
+
+- **Built from two guide revisions so far.** The current collection comes from guide v10.91 (updated 28 October 2026), checked against the September 2024 revision. It hasn't been through a full new release of IBM's API documentation yet, so the build may need adjusting when IBM changes the guide's layout.
+- **Generated, not hand-verified.** Every request is generated from IBM's guide. Many haven't been tested against a live tenant, and the guide itself has inconsistencies. Test against a non-production tenant before relying on a request, especially anything marked ⚠️.
+- **Maintained as time allows.** I'll try to rebuild when IBM publishes a new guide, but there's no schedule or guarantee. If the collection falls behind, the build is in this repo: anyone with a copy of the guide can rebuild it with one command (see [CONTRIBUTING](CONTRIBUTING.md)).
+- **No support from IBM.** This isn't an IBM product. For problems with MaaS360 itself, contact IBM Support. For problems with this collection, open an issue here.
+
 ## Help Make This Official
 
 This collection is a community workaround. I've also asked IBM to provide this natively in an IBM Idea:
