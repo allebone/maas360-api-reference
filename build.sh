@@ -28,7 +28,11 @@ if [ -x "$WORK/venv/bin/python" ] &&
 fi
 if [ ! -x "$WORK/venv/bin/python" ]; then
   "$PYTHON" -m venv "$WORK/venv"
-  "$WORK/venv/bin/pip" -q install -r "$ROOT/requirements.txt"
+fi
+# Install or update dependencies whenever requirements.txt changes.
+if ! cmp -s "$ROOT/requirements.txt" "$WORK/venv/requirements.installed"; then
+  "$WORK/venv/bin/pip" -q install --disable-pip-version-check -r "$ROOT/requirements.txt"
+  cp "$ROOT/requirements.txt" "$WORK/venv/requirements.installed"
 fi
 PY="$WORK/venv/bin/python -I"
 $PY "$ROOT/tools/extract_pdf.py" "$PDF" "$WORK/guide.txt"
@@ -38,3 +42,4 @@ DATE=$($PY -c "import json,sys;print(json.load(open(sys.argv[1]))['guide_updated
 $PY "$ROOT/tools/build_postman.py" "$WORK/endpoints.json" "$ROOT/postman" \
   --guide-version "$VER" --guide-date "$DATE" --source-name "$(basename "$PDF")"
 $PY "$ROOT/tools/validate.py" "$ROOT/postman"
+$PY "$ROOT/tools/make_banner.py" "$ROOT"/postman/*.postman_collection.json "$ROOT/docs/images/social-preview.png"
